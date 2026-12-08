@@ -144,7 +144,12 @@ export const SHOWCASE_DEVICES = [
   { id: 'ipad-air-11', cat: 'iPad',    name: 'iPad Air',     diag: '11"', chip: 'M4',      icon: '📲', tag: 'Середина 11"' },
   { id: 'ipad-air-13', cat: 'iPad',    name: 'iPad Air',     diag: '13"', chip: 'M4',      icon: '📲', tag: 'Большой Air' },
   { id: 'ipad-pro-11', cat: 'iPad',    name: 'iPad Pro',     diag: '11"', chip: 'M5',      icon: '✨', tag: 'OLED 120 Гц' },
-  { id: 'ipad-pro-13', cat: 'iPad',    name: 'iPad Pro',     diag: '13"', chip: 'M5',      icon: '✨', tag: 'OLED 13"' }
+  { id: 'ipad-pro-13', cat: 'iPad',    name: 'iPad Pro',     diag: '13"', chip: 'M5',      icon: '✨', tag: 'OLED 13"' },
+  { id: 'ap-4',        cat: 'AirPods', name: 'AirPods 4',       diag: 'Вкладыши',   chip: 'Без ANC',   icon: '🎧', tag: '🟢 В наличии · USB-C' },
+  { id: 'ap-4-anc',    cat: 'AirPods', name: 'AirPods 4 ANC',   diag: 'Вкладыши',   chip: 'С шумодавом', icon: '🎧', tag: '🟢 В наличии · Перевод' },
+  { id: 'ap-pro-3',    cat: 'AirPods', name: 'AirPods Pro 3',   diag: 'Амбушюры',   chip: 'H3 · Пульс', icon: '🎧', tag: '🟢 В наличии · Топ ANC' },
+  { id: 'ap-5',        cat: 'AirPods', name: 'AirPods 5',       diag: 'Вкладыши',   chip: 'Нов. ANC',  icon: '📦', tag: '🟡 Под заказ' },
+  { id: 'ap-max',      cat: 'AirPods', name: 'AirPods Max',     diag: 'Накладные',  chip: 'USB-C',     icon: '🎧', tag: '🟡 Под заказ' }
 ];
 
 export const SHOWCASE_ORDERS = [
@@ -210,6 +215,70 @@ export const SHOWCASE_ORDERS = [
     reward: 118000,
     correctId: 'ipad-pro-11',
     tip: 'Компактный флагман с OLED-экраном 120 Гц — iPad Pro 11" на чипе Apple M5.'
+  },
+  // ===== AIRPODS ЗАКАЗЫ =====
+  {
+    id: 'sh-ap-1',
+    station: 'showcase',
+    shortBadge: '🎧 Вкладыши без шумодава',
+    quote: 'Нужны самые недорогие AirPods вкладыши прямо сейчас. Шумоподавление и перевод мне не нужны!',
+    reward: 16000,
+    correctId: 'ap-4',
+    tip: 'AirPods 4 (без ANC) — в наличии, вкладыши, самые доступные, без шумодава и перевода.'
+  },
+  {
+    id: 'sh-ap-2',
+    station: 'showcase',
+    shortBadge: '🎧 Вкладыши + шумодав',
+    quote: 'Терпеть не могу силиконовые амбушюры, но хочу активный шумодав и перевод в реальном времени — и забрать сегодня!',
+    reward: 22000,
+    correctId: 'ap-4-anc',
+    tip: 'AirPods 4 с ANC — в наличии! Формат вкладышей, но с активным шумоподавлением и переводом в реальном времени.'
+  },
+  {
+    id: 'sh-ap-3',
+    station: 'showcase',
+    shortBadge: '🎧 Топ шумодав + пульс',
+    quote: 'Нужны лучшие внутриканальные наушники для метро и спортзала — с максимальным шумодавом и измерением пульса!',
+    reward: 31000,
+    correctId: 'ap-pro-3',
+    tip: 'AirPods Pro 3 — в наличии! Новые амбушюры, флагманское ANC на чипе H3, IP57, перевод и датчик пульса.'
+  },
+  {
+    id: 'sh-ap-4',
+    station: 'showcase',
+    shortBadge: '🎧 Хочу AirPods Pro 2',
+    quote: 'Дайте мне AirPods Pro 2 с USB-C! Они же у вас есть?',
+    reward: 31000,
+    correctId: 'ap-pro-3',
+    tip: 'AirPods Pro 2 мы НЕ продаём (прошлое поколение)! Всегда переводим клиента на актуальные AirPods Pro 3 из наличия.'
+  },
+  {
+    id: 'sh-ap-5',
+    station: 'showcase',
+    shortBadge: '🎧 Хочу старые AirPods 3',
+    quote: 'У меня потерялись старые AirPods 3, хочу купить точно такие же недорогие вкладыши!',
+    reward: 16000,
+    correctId: 'ap-4',
+    tip: 'AirPods 2 и AirPods 3 мы НЕ продаём! Актуальная замена в наличии — базовые AirPods 4 (без ANC) или AirPods 4 с ANC.'
+  },
+  {
+    id: 'sh-ap-6',
+    station: 'showcase',
+    shortBadge: '🎧 Новые AirPods 5',
+    quote: 'Слышал вышли новейшие базовые AirPods 5 с улучшенным открытым шумодавом! Готов подождать доставку.',
+    reward: 24000,
+    correctId: 'ap-5',
+    tip: 'Базовые AirPods 5 мы оформляем ПОД ЗАКАЗ! Отличный выбор для клиента, готового подождать.'
+  },
+  {
+    id: 'sh-ap-7',
+    station: 'showcase',
+    shortBadge: '🎧 Полноразмерные Max',
+    quote: 'Нужны большие полноразмерные накладные наушники Apple с USB-C для перелётов. Можно под заказ?',
+    reward: 65000,
+    correctId: 'ap-max',
+    tip: 'AirPods Max (USB-C) мы продаём ПОД ЗАКАЗ — оформляем клиенту!'
   }
 ];
 
@@ -397,18 +466,18 @@ export const SHIFTS = [
   },
   {
     id: 'day2',
-    name: 'День 2: Зал + MacBook и iPad',
-    subtitle: 'К стойке iPhone добавляется витрина актуальных MacBook и iPad',
-    icon: '💻',
-    duration: 140,
-    targetClients: 7,
-    spawnInterval: 7,
-    pool: ['iphone', 'showcase']
+    name: 'День 2: Витрина Mac, iPad и AirPods',
+    subtitle: 'Актуальные MacBook, iPad и все AirPods (в наличии vs под заказ + замены старых)',
+    icon: '🎧',
+    duration: 145,
+    targetClients: 8,
+    spawnInterval: 6,
+    pool: ['showcase']
   },
   {
     id: 'day3',
     name: 'День 3: Полный зал + Genius Bar',
-    subtitle: 'iPhone + MacBook/iPad + Trade-In (циклы, детали, SIM-лок) и активация',
+    subtitle: 'iPhone + MacBook/iPad/AirPods + Trade-In (циклы, детали, SIM-лок) и активация',
     icon: '🔧',
     duration: 165,
     targetClients: 8,

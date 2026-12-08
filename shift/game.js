@@ -577,7 +577,7 @@ function renderShowcaseWorkbench(client) {
       <div class="wb-client-left">
         <span class="wb-avatar">${client.avatar}</span>
         <div>
-          <small class="muted">${client.name} · Витрина MacBook и iPad</small>
+          <small class="muted">${client.name} · Витрина Mac, iPad и AirPods</small>
           <p class="wb-quote">«${o.quote}»</p>
         </div>
       </div>
@@ -585,10 +585,10 @@ function renderShowcaseWorkbench(client) {
     </div>
 
     <div class="showcase-tabs">
-      ${['all', 'MacBook', 'iPad']
+      ${['all', 'MacBook', 'iPad', 'AirPods']
         .map(
           (f) =>
-            `<button class="filter-tab ${state.showcaseFilter === f ? 'active' : ''}" data-filter="${f}">${f === 'all' ? 'Вся витрина' : f}</button>`
+            `<button class="filter-tab ${state.showcaseFilter === f ? 'active' : ''}" data-filter="${f}">${f === 'all' ? 'Все' : f}</button>`
         )
         .join('')}
     </div>
@@ -954,6 +954,20 @@ function renderCheat(tab) {
           <tr><td><strong>iPad (базовый)</strong></td><td>11"</td><td>A16</td></tr>
           <tr><td><strong>iPad Air</strong></td><td>11", 13"</td><td>M4</td></tr>
           <tr><td><strong>iPad Pro</strong> (OLED)</td><td>11", 13"</td><td>M5</td></tr>
+        </tbody>
+      </table>
+    `;
+  } else if (tab === 'airpods') {
+    elCheatContent.innerHTML = `
+      <table class="cheat-table">
+        <thead><tr><th>Модель AirPods</th><th>Статус продаж</th><th>Главные особенности</th></tr></thead>
+        <tbody>
+          <tr><td><strong>AirPods 4 (без ANC)</strong></td><td>🟢 В наличии</td><td>Вкладыши, самые доступные, USB-C, нет шумодава и перевода</td></tr>
+          <tr><td><strong>AirPods 4 (с ANC)</strong></td><td>🟢 В наличии</td><td>Вкладыши, есть активный шумодав, прозрачность, перевод в реальном времени</td></tr>
+          <tr><td><strong>AirPods Pro 3</strong></td><td>🟢 В наличии</td><td>Амбушюры, топ ANC, чип H3, IP57, до 8 ч, <strong>считывают пульс</strong>, перевод</td></tr>
+          <tr><td><strong>AirPods 5 (базовые)</strong></td><td>🟡 Под заказ</td><td>Новейшие вкладыши с улучшенным открытым ANC (+50%) и переводом</td></tr>
+          <tr><td><strong>AirPods Max (USB-C)</strong></td><td>🟡 Под заказ</td><td>Полноразмерные накладные, премиальное ANC, Digital Crown</td></tr>
+          <tr><td><strong>AirPods Pro 2 / 3 / 2</strong></td><td>🔴 НЕ продаём</td><td>Прошлые поколения сняты с продаж — переводим на AirPods Pro 3 или AirPods 4!</td></tr>
         </tbody>
       </table>
     `;
