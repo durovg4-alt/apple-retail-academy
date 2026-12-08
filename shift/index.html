@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apple Store Shift — Симулятор смены в магазине Apple</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- TOP HUD -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <a href="../index.html" class="icon-btn" style="text-decoration:none;" title="В общий хаб">🏠 Хаб</a>
+        <button id="btn-home" class="icon-btn hidden" title="В главное меню">← Смены</button>
+        <div class="brand">
+          <span class="brand-logo"></span>
+          <span class="brand-title">Apple Store Shift</span>
+        </div>
+      </div>
+
+      <div id="hud-bar" class="hud-bar hidden">
+        <div class="hud-pill cash"><span>💰</span><strong id="hud-cash">0 ₽</strong></div>
+        <div class="hud-pill rating"><span>⭐</span><strong id="hud-rating">5.0</strong></div>
+        <div class="hud-pill"><span>👥</span><strong id="hud-served">0 / 6</strong></div>
+        <div class="hud-pill combo" id="hud-combo-pill"><span>🔥</span><strong id="hud-combo">x1</strong></div>
+        <div class="hud-pill timer"><span>⏱</span><strong id="hud-time">02:00</strong></div>
+      </div>
+
+      <div class="topbar-right">
+        <button id="btn-sound" class="icon-btn" title="Звук">🔊</button>
+        <button id="btn-cheat" class="ghost-btn" title="Шпаргалка сотрудника">📖 Шпаргалка</button>
+        <button id="btn-pause" class="ghost-btn hidden" title="Пауза (Esc)">⏸ Пауза</button>
+      </div>
+    </header>
+
+    <!-- MAIN STAGE -->
+    <main class="main-stage">
+      <!-- MENU / READY SCREEN -->
+      <section id="screen-menu" class="menu-screen">
+        <div class="hero-banner">
+          <div class="hero-left">
+            <div class="eyebrow">Симулятор смены · Тайм-менеджмент + Papers, Please</div>
+            <h1>Добро пожаловать на смену в магазин Apple!</h1>
+            <p class="hero-desc">
+              В зал заходят живые клиенты и подходят к трём столам. Следи за их терпением, хватай правильные коробки iPhone со склада (по коду региона и SIM/eSIM), подбирай актуальные MacBook и iPad с витрины, активируй iPhone и ставь штампы Trade-In на Genius Bar!
+            </p>
+            <div class="controls-legend">
+              <span>🖱 Кликай по клиентам у столов (или клавиши <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>)</span>
+              <span>⏸ <kbd>Esc</kbd> — пауза</span>
+              <span>⭐ Не опусти рейтинг ниже 2.0</span>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="mini-store-preview">
+              <div class="mini-table">📦 Стойка iPhone</div>
+              <div class="mini-table">💻 Витрина Mac / iPad</div>
+              <div class="mini-table">🔧 Genius Bar</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="shifts-grid" class="shifts-grid"></div>
+      </section>
+
+      <!-- LIVE STORE GAMEPLAY SCREEN -->
+      <section id="screen-game" class="game-screen hidden">
+        <!-- LIVE STORE FLOOR -->
+        <div class="store-floor">
+          <div class="store-glass-header">
+            <div class="store-sign"> APPLE RETAIL FLOOR · <span id="shift-title-label">Смена</span></div>
+            <div class="queue-indicator" id="queue-indicator">🚪 Вход: ждём клиентов...</div>
+          </div>
+
+          <div class="stations-row">
+            <!-- STATION 1: IPHONE -->
+            <div class="station-card" id="station-iphone" data-station="iphone">
+              <div class="station-key">1</div>
+              <div class="station-header">
+                <span class="station-icon">📦</span>
+                <div>
+                  <h3>Стойка iPhone</h3>
+                  <small>Склад коробок · SIM / eSIM</small>
+                </div>
+              </div>
+              <div class="station-slot" id="slot-iphone">
+                <div class="empty-slot">Свободно · ждём клиента</div>
+              </div>
+            </div>
+
+            <!-- STATION 2: SHOWCASE -->
+            <div class="station-card" id="station-showcase" data-station="showcase">
+              <div class="station-key">2</div>
+              <div class="station-header">
+                <span class="station-icon">💻</span>
+                <div>
+                  <h3>Витрина Mac & iPad</h3>
+                  <small>Актуальные модели и чипы</small>
+                </div>
+              </div>
+              <div class="station-slot" id="slot-showcase">
+                <div class="empty-slot">Свободно · ждём клиента</div>
+              </div>
+            </div>
+
+            <!-- STATION 3: GENIUS BAR -->
+            <div class="station-card" id="station-genius" data-station="genius">
+              <div class="station-key">3</div>
+              <div class="station-header">
+                <span class="station-icon">🔧</span>
+                <div>
+                  <h3>Genius Bar</h3>
+                  <small>Активация · Перенос · Trade-In</small>
+                </div>
+              </div>
+              <div class="station-slot" id="slot-genius">
+                <div class="empty-slot">Свободно · ждём клиента</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FLOATING POPUPS LAYER -->
+          <div id="float-layer" class="float-layer"></div>
+        </div>
+
+        <!-- ACTIVE WORKBENCH AREA -->
+        <div id="workbench" class="workbench">
+          <div class="workbench-idle">
+            <div class="idle-icon">👆</div>
+            <h3>Выбери клиента в зале выше</h3>
+            <p class="muted">Кликни по любой занятой стойке (или нажми <strong>1</strong>, <strong>2</strong>, <strong>3</strong>), чтобы подойти к клиенту и обслужить его, пока не кончилось терпение!</p>
+          </div>
+        </div>
+
+        <!-- MANAGER FEEDBACK TOAST -->
+        <div id="manager-toast" class="manager-toast hidden"></div>
+      </section>
+
+      <!-- END OF SHIFT RECEIPT / RESULTS -->
+      <section id="screen-results" class="results-screen hidden"></section>
+    </main>
+
+    <!-- PAUSE OVERLAY -->
+    <div id="pause-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+      <div class="modal-card modal-small">
+        <h2>⏸ Смена на паузе</h2>
+        <p class="muted">Клиенты в зале заморожены, время остановлено.</p>
+        <div class="modal-actions">
+          <button id="btn-resume" class="primary-btn">▶ Вернуться в зал</button>
+          <button id="btn-restart" class="ghost-btn">↺ Начать смену заново</button>
+          <button id="btn-to-menu" class="ghost-btn">← Выйти в меню</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHEAT SHEET MODAL -->
+    <div id="cheat-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+      <div class="modal-card modal-large">
+        <div class="modal-header">
+          <div>
+            <h2>📖 Шпаргалка сотрудника (2026)</h2>
+            <p class="muted">Пока открыта шпаргалка, смена автоматически ставится на паузу.</p>
+          </div>
+          <button id="btn-close-cheat" class="icon-btn">✕ Закрыть</button>
+        </div>
+        <div class="cheat-tabs">
+          <button class="cheat-tab active" data-tab="regions">Регионы и SIM</button>
+          <button class="cheat-tab" data-tab="macs">MacBook и iPad</button>
+          <button class="cheat-tab" data-tab="genius">Trade-In и iOS</button>
+        </div>
+        <div id="cheat-content" class="cheat-content"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>

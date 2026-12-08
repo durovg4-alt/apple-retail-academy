@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apple Retail Academy — Игровой тренажёр сотрудника</title>
+  <style>
+    :root {
+      --bg: #0c0d11;
+      --surface: #161820;
+      --surface-2: #1f222d;
+      --border: #2c3140;
+      --text: #f5f5f7;
+      --muted: #9ca2b0;
+      --blue: #2997ff;
+      --green: #30d158;
+      --amber: #ff9f0a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top center, #1b2236 0%, #0c0d11 65%);
+      color: var(--text);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+    .logo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(41, 151, 255, 0.14);
+      border: 1px solid rgba(41, 151, 255, 0.32);
+      color: #8cc6ff;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 5vw, 42px);
+      letter-spacing: -0.025em;
+    }
+    .subtitle {
+      margin: 0 auto;
+      max-width: 660px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .game-card {
+      background: linear-gradient(180deg, #1b1f2b 0%, #141720 100%);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .game-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--blue);
+      box-shadow: 0 18px 44px rgba(41, 151, 255, 0.16);
+    }
+    .game-card.arena:hover {
+      border-color: var(--amber);
+      box-shadow: 0 18px 44px rgba(255, 159, 10, 0.16);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .card-emoji {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+    }
+    .card-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(48, 209, 88, 0.14);
+      color: var(--green);
+    }
+    .game-card.arena .card-tag {
+      background: rgba(255, 159, 10, 0.15);
+      color: #ffc566;
+    }
+
+    .game-card h2 {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: -0.015em;
+    }
+    .game-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13.5px;
+      color: #d6dae4;
+      flex: 1;
+    }
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .record {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .cta {
+      background: var(--blue);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+    .game-card.arena .cta {
+      background: var(--amber);
+      color: #161105;
+    }
+
+    .footer-note {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 760px) {
+      .games-grid { grid-template-columns: 1fr; }
+      .wrap { padding: 24px 14px 48px; }
+      .game-card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <div class="logo-pill"> Apple Retail Academy · 2026</div>
+      <h1>Игровой тренажёр сотрудника Apple</h1>
+      <p class="subtitle">
+        Две полноценные браузерные игры для обучения консультантов: работа с реальной сменой, SIM/eSIM, MacBook/iPad, Trade-In и знание всех 21 моделей iPhone (14 → 18 & Duo). Работает на телефоне, планшете и ПК.
+      </p>
+    </header>
+
+    <div class="games-grid">
+      <a class="game-card shift" href="./shift/index.html">
+        <div class="card-top">
+          <div class="card-emoji">🏪</div>
+          <span class="card-tag">Симулятор смены</span>
+        </div>
+        <h2>Apple Store Shift</h2>
+        <p>Живой зал с очередью клиентов, кассой, рейтингом ⭐ 5.0 и таймером терпения.</p>
+        <ul class="feature-list">
+          <li>📦 <strong>Коробки и регионы:</strong> LL/A, CH/A, ZD/A, J/A, AE/A, HN/A — кому какой SIM/eSIM</li>
+          <li>💻 <strong>Витрина 2026:</strong> MacBook Neo / Air / Pro и iPad / Air / Pro (диагонали и чипы)</li>
+          <li>🔧 <strong>Genius Bar:</strong> активация, перенос данных/eSIM и штампы Trade-In (циклы, детали, SIM-лок)</li>
+        </ul>
+        <div class="card-footer">
+          <span class="record" id="rec-shift">Прогресс сохраняется локально</span>
+          <span class="cta">Выйти на смену →</span>
+        </div>
+      </a>
+
+      <a class="game-card arena" href="./arena/index.html">
+        <div class="card-top">
+          <div class="card-emoji">⚔️</div>
+          <span class="card-tag">21 модель iPhone</span>
+        </div>
+        <h2>iPhone Arena (14 → 18 & Duo)</h2>
+        <p>4 быстрых аркадных режима по всем моделям iPhone — от 14-й до 18 Pro Max и Duo.</p>
+        <ul class="feature-list">
+          <li>⚔️ <strong>Битва характеристик:</strong> дуэли карт по часам батареи, мАч, диагонали, Гц, ОЗУ</li>
+          <li>🏭 <strong>Конвейер сборки:</strong> собери точный паспорт модели (экран, чип, Гц, батарея)</li>
+          <li>🕵️ <strong>Детектив и ⚡ Сортировщик:</strong> угадай модель по уликам и раскидай по полкам за 45 сек</li>
+        </ul>
+        <div class="card-footer">
+          <span class="record" id="rec-arena">4 режима + витрина 21 модели</span>
+          <span class="cta">Открыть арену →</span>
+        </div>
+      </a>
+    </div>
+
+    <p class="footer-note">
+      Все рекорды сохраняются автоматически в браузере вашего устройства. Можно открыть на iPhone, Android, iPad или ноутбуке.
+    </p>
+  </div>
+
+  <script>
+    try {
+      const shiftRec = JSON.parse(localStorage.getItem('apple_store_shift_records_v2') || '{}');
+      const shiftCount = Object.keys(shiftRec).length;
+      if (shiftCount > 0) {
+        document.getElementById('rec-shift').textContent = `Пройдено смен: ${shiftCount} / 4`;
+      }
+      const arenaRec = JSON.parse(localStorage.getItem('iphone_arena_best_v1') || '{}');
+      const arenaSum = Object.values(arenaRec).reduce((a, b) => a + (Number(b) || 0), 0);
+      if (arenaSum > 0) {
+        document.getElementById('rec-arena').textContent = `Сумма рекордов: ${arenaSum} очк.`;
+      }
+    } catch {}
+  </script>
+</body>
+</html>

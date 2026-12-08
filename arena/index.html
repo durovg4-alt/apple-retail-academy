@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iPhone Arena (14 → 18 & Duo) — Игровой тренажёр</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <a href="../index.html" class="ghost-btn" style="text-decoration:none;" title="В общий хаб">🏠 Хаб</a>
+        <button id="btn-home" class="ghost-btn hidden">← Режимы</button>
+        <div class="brand">
+          <span class="brand-apple"></span>
+          <span>iPhone Arena</span>
+          <span class="ver-tag">14 → 18 & Duo</span>
+        </div>
+      </div>
+
+      <div id="hud" class="hud hidden">
+        <div class="hud-pill" id="hud-lives">❤️❤️❤️</div>
+        <div class="hud-pill score">⭐ <strong id="hud-score">0</strong></div>
+        <div class="hud-pill streak">🔥 <strong id="hud-streak">0</strong></div>
+        <div class="hud-pill timer hidden" id="hud-timer-pill">⏱ <strong id="hud-timer">45</strong>с</div>
+      </div>
+
+      <div class="topbar-right">
+        <button id="btn-sound" class="icon-btn" title="Звук">🔊</button>
+        <button id="btn-catalog" class="ghost-btn">📱 Все 21 модель</button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <!-- MENU -->
+      <section id="screen-menu" class="menu-screen">
+        <div class="hero">
+          <div class="eyebrow">Все 21 модель из твоей таблицы · iPhone 14 → 18 Pro Max & Duo</div>
+          <h1>Прокачай знание всех iPhone через игру</h1>
+          <p class="hero-sub">
+            Диагонали, аккумуляторы (мАч и часы), герцовка 60/120 Гц, процессоры A15 → A20 Pro, ОЗУ, камеры и фишки — всё в 4 быстрых аркадных режимах без скучных тестов.
+          </p>
+        </div>
+
+        <div class="modes-grid">
+          <article class="mode-card accent-blue">
+            <div class="mode-head">
+              <span class="mode-emoji">⚔️</span>
+              <div>
+                <h2>Битва характеристик</h2>
+                <span class="mode-sub">Карточная дуэль · 3 жизни</span>
+              </div>
+            </div>
+            <p>На столе 2 iPhone. Выбери, кто победит по автономности (часы), мАч, диагонали, Гц, ОЗУ или чипу — или жми «Ничья»!</p>
+            <div class="mode-foot">
+              <span class="best-badge" id="best-battle">Рекорд: 0</span>
+              <button class="play-btn" data-mode="battle">В бой →</button>
+            </div>
+          </article>
+
+          <article class="mode-card accent-amber">
+            <div class="mode-head">
+              <span class="mode-emoji">🏭</span>
+              <div>
+                <h2>Конвейер сборки</h2>
+                <span class="mode-sub">Собери паспорт модели · 6 раундов</span>
+              </div>
+            </div>
+            <p>Выезжает iPhone с пустыми слотами: быстро вставь его точную диагональ, процессор, герцовку и автономность!</p>
+            <div class="mode-foot">
+              <span class="best-badge" id="best-conveyor">Рекорд: 0</span>
+              <button class="play-btn" data-mode="conveyor">Запустить →</button>
+            </div>
+          </article>
+
+          <article class="mode-card accent-purple">
+            <div class="mode-head">
+              <span class="mode-emoji">🕵️</span>
+              <div>
+                <h2>Угадай iPhone по уликам</h2>
+                <span class="mode-sub">Детектив · 5 загадок</span>
+              </div>
+            </div>
+            <p>Открывай характеристики по одной (батарея, диагональ, камеры, фишки) и найди загаданную модель на стене из 21 iPhone!</p>
+            <div class="mode-foot">
+              <span class="best-badge" id="best-detective">Рекорд: 0</span>
+              <button class="play-btn" data-mode="detective">Искать →</button>
+            </div>
+          </article>
+
+          <article class="mode-card accent-green">
+            <div class="mode-head">
+              <span class="mode-emoji">⚡</span>
+              <div>
+                <h2>Сортировщик (45 сек)</h2>
+                <span class="mode-sub">Аркада на рефлексы · ← ↓ →</span>
+              </div>
+            </div>
+            <p>Раскидывай вылетающие модели по полкам на скорость: <strong>60 vs 120 Гц</strong>, <strong>Диагонали</strong> или <strong>Батарея (&lt;27ч vs ≥27ч)</strong>!</p>
+            <div class="mode-foot">
+              <span class="best-badge" id="best-sorter">Рекорд: 0</span>
+              <button class="play-btn" data-mode="sorter">На старт →</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- GAMEPLAY AREA -->
+      <section id="screen-play" class="play-screen hidden"></section>
+    </main>
+
+    <!-- CATALOG / COMPARISON MODAL -->
+    <div id="catalog-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div>
+            <h2>📱 Витрина всех 21 iPhone (14 → 18 & Duo)</h2>
+            <p class="muted">Данные из твоей таблицы. Можно фильтровать по поколению.</p>
+          </div>
+          <button id="btn-close-catalog" class="ghost-btn">✕ Закрыть</button>
+        </div>
+        <div class="gen-filters" id="gen-filters">
+          <button class="gen-btn active" data-gen="all">Все (21)</button>
+          <button class="gen-btn" data-gen="14">iPhone 14</button>
+          <button class="gen-btn" data-gen="15">iPhone 15</button>
+          <button class="gen-btn" data-gen="16">iPhone 16</button>
+          <button class="gen-btn" data-gen="17">iPhone 17 / Air</button>
+          <button class="gen-btn" data-gen="18">iPhone 18 / Duo</button>
+        </div>
+        <div id="catalog-grid" class="catalog-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>
