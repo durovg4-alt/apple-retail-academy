@@ -797,6 +797,177 @@ kbd {
 .cheat-table th { background: var(--bg); font-size: 11.5px; text-transform: uppercase; color: var(--muted); }
 
 @media (max-width: 860px) {
-  .hero-banner, .shifts-grid, .stations-row, .genius-layout { grid-template-columns: 1fr; }
+  .hero-banner, .shifts-grid, .genius-layout { grid-template-columns: 1fr; }
   .receipt-grid { grid-template-columns: 1fr; }
+}
+
+/* ===== MOBILE-FIRST ERGONOMICS (PHONES) ===== */
+html, body {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 680px) {
+  .topbar {
+    padding: 8px 12px;
+    gap: 6px;
+  }
+  .topbar-left { gap: 6px; }
+  .brand-title { font-size: 14px; }
+  .brand-logo { font-size: 17px; }
+  .ghost-btn, .icon-btn {
+    padding: 6px 9px;
+    font-size: 12px;
+    border-radius: 8px;
+  }
+  .hud-bar {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 4px;
+    padding-top: 5px;
+    border-top: 1px solid var(--border);
+  }
+  .hud-pill {
+    padding: 4px 7px;
+    font-size: 11px;
+    gap: 3px;
+    flex: 1;
+    justify-content: center;
+    white-space: nowrap;
+  }
+
+  .main-stage {
+    padding: 10px 10px calc(76px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Menu compact */
+  .hero-banner {
+    padding: 16px;
+    border-radius: 18px;
+    margin-bottom: 14px;
+  }
+  .hero-banner h1 { font-size: 22px; }
+  .hero-desc { font-size: 13.5px; margin-bottom: 10px; }
+  .hero-visual, .controls-legend { display: none; }
+  .shift-card { padding: 16px; border-radius: 16px; gap: 10px; }
+  .shift-card h2 { font-size: 16px; }
+
+  /* COMPACT 3-COLUMN HORIZONTAL STORE BAR ON MOBILE */
+  .store-floor {
+    padding: 10px;
+    border-radius: 16px;
+    margin-bottom: 10px;
+  }
+  .store-glass-header {
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    gap: 6px;
+  }
+  .store-sign { font-size: 11px; }
+  .queue-indicator { font-size: 11px; padding: 2px 8px; }
+
+  .stations-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .station-card {
+    padding: 8px 6px;
+    border-radius: 12px;
+    box-shadow: 0 3px 0 #d5bd99;
+  }
+  .station-card.has-client { box-shadow: 0 3px 0 #8ec2f7; }
+  .station-card.active { box-shadow: 0 0 0 2px rgba(0, 113, 227, 0.35), 0 3px 0 #1d1d1f; }
+  .station-key { display: none; }
+  .station-header {
+    gap: 4px;
+    margin-bottom: 6px;
+    justify-content: center;
+    text-align: center;
+  }
+  .station-icon { font-size: 16px; }
+  .station-header h3 { font-size: 11.5px; line-height: 1.15; }
+  .station-header small { display: none; }
+
+  .station-slot {
+    padding: 6px;
+    min-height: 58px;
+    border-radius: 9px;
+  }
+  .empty-slot { font-size: 10px; line-height: 1.2; }
+  .client-widget { gap: 5px; }
+  .client-widget-top {
+    flex-direction: column;
+    gap: 2px;
+    text-align: center;
+  }
+  .client-avatar { font-size: 22px; }
+  .client-name { font-size: 11px; }
+  .client-badge { display: none; }
+  .patience-track { height: 5px; }
+
+  /* WORKBENCH COMPACT FOR THUMB PLAY */
+  .workbench {
+    padding: 12px;
+    border-radius: 16px;
+    min-height: 220px;
+  }
+  .workbench-idle { padding: 26px 12px; }
+  .wb-client-bar {
+    padding: 10px 12px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .wb-avatar { font-size: 26px; }
+  .wb-quote { font-size: 13.5px; line-height: 1.35; }
+
+  .shelf-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .box-card { padding: 12px; gap: 8px; }
+  .box-card-title { font-size: 15px; }
+  .box-sticker { padding: 8px 10px; font-size: 12px; }
+  .barcode-mini { height: 12px; margin-top: 6px; }
+  .box-give-cta { padding: 10px; font-size: 13.5px; }
+
+  .showcase-tabs { margin-bottom: 10px; gap: 6px; }
+  .filter-tab { flex: 1; text-align: center; padding: 8px 6px; font-size: 12.5px; }
+  .showcase-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .device-card { padding: 11px 8px; border-radius: 12px; }
+  .device-icon { font-size: 22px; }
+  .device-name { font-size: 13px; }
+  .device-specs { flex-wrap: wrap; gap: 4px; font-size: 11px; }
+
+  .genius-layout { gap: 12px; }
+  .iphone-frame {
+    width: 100%;
+    max-width: 340px;
+    border-radius: 26px;
+    padding: 7px;
+  }
+  .iphone-screen { border-radius: 20px; min-height: 300px; }
+  .ios-status { padding: 6px 14px 3px; font-size: 10.5px; }
+  .island { width: 60px; height: 14px; }
+  .ios-row { padding: 11px 12px; font-size: 13.5px; }
+  .setup-btn { padding: 12px 10px; font-size: 13px; }
+  .rules-card { padding: 10px 12px; font-size: 12px; }
+  .stamp-btn { padding: 13px 14px; font-size: 13.5px; border-radius: 12px; }
+
+  .manager-toast {
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    padding: 10px 14px;
+    font-size: 12.5px;
+    border-radius: 12px;
+  }
+
+  .modal-card { padding: 16px; border-radius: 18px; }
+  .cheat-table { font-size: 11.5px; }
+  .cheat-table th, .cheat-table td { padding: 6px; }
 }

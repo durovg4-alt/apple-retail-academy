@@ -484,7 +484,136 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 .cat-pros { color: #b8efc6; margin: 4px 0; }
 .cat-cons { color: #ffbab6; margin: 4px 0 0; }
 
+html, body {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
 @media (max-width: 780px) {
   .modes-grid, .battle-grid, .conveyor-slots, .summary-stats { grid-template-columns: 1fr; }
   .vs-col { flex-direction: row; }
+}
+
+@media (max-width: 680px) {
+  .topbar {
+    padding: 8px 12px;
+    gap: 6px;
+  }
+  .topbar-left, .topbar-right { gap: 6px; }
+  .brand { font-size: 14px; }
+  .ver-tag { display: none; }
+  .ghost-btn, .icon-btn {
+    padding: 6px 9px;
+    font-size: 12px;
+    border-radius: 8px;
+  }
+  .hud {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 5px;
+    padding-top: 5px;
+    border-top: 1px solid var(--border);
+  }
+  .hud-pill {
+    flex: 1;
+    text-align: center;
+    padding: 4px 6px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .stage {
+    padding: 12px 12px calc(40px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Menu */
+  .hero { padding: 18px 16px; border-radius: 18px; margin-bottom: 14px; }
+  .hero h1 { font-size: 22px; }
+  .hero-sub { font-size: 13.5px; }
+  .mode-card { padding: 16px; border-radius: 16px; gap: 10px; }
+  .mode-emoji { font-size: 28px; }
+  .mode-head h2 { font-size: 17px; }
+  .mode-card p { font-size: 13px; }
+  .play-btn { padding: 10px 16px; font-size: 13.5px; }
+
+  /* Mode 1: Battle — fits cleanly on 1 phone screen! */
+  .arena-banner {
+    padding: 12px 14px;
+    border-radius: 16px;
+    margin-bottom: 10px;
+  }
+  .arena-banner .muted { font-size: 12px; }
+  .arena-stat-pill {
+    font-size: 13.5px;
+    padding: 5px 12px;
+    margin-top: 4px;
+  }
+  .battle-grid {
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .fighter-card {
+    padding: 14px 14px;
+    border-radius: 16px;
+    gap: 8px;
+  }
+  .fighter-name { font-size: 21px; }
+  .fighter-meta { font-size: 12px; }
+  .fighter-reveal { padding: 8px; font-size: 19px; border-radius: 10px; }
+  .vs-col { gap: 8px; }
+  .vs-badge { width: 34px; height: 34px; font-size: 12px; }
+  .draw-btn { padding: 8px 16px; font-size: 13px; flex: 1; }
+
+  /* Mode 2: Conveyor */
+  .conveyor-card { padding: 14px; border-radius: 16px; }
+  .conveyor-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+  }
+  .conveyor-head h2 { font-size: 22px !important; }
+  .conveyor-slots { gap: 10px; margin-bottom: 14px; }
+  .slot-box { padding: 10px; border-radius: 12px; }
+  .part-chip { padding: 9px 11px; font-size: 13px; flex: 1 1 auto; text-align: center; }
+
+  /* Mode 3: Detective — 3-col compact wall so all 21 models fit easily */
+  .clues-panel { padding: 14px; border-radius: 16px; margin-bottom: 12px; }
+  .clue-item { padding: 8px 10px; font-size: 13px; }
+  .wall-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .wall-btn {
+    padding: 10px 4px;
+    font-size: 11.5px;
+    border-radius: 10px;
+    line-height: 1.2;
+  }
+
+  /* Mode 4: Sorter — giant thumb buttons */
+  .sorter-card {
+    padding: 24px 14px;
+    border-radius: 18px;
+    margin-bottom: 14px;
+  }
+  .sorter-bins { gap: 8px; }
+  .bin-btn {
+    padding: 20px 8px;
+    font-size: 14px;
+    border-radius: 14px;
+    min-height: 76px;
+  }
+  .bin-key { display: none; }
+
+  .feedback-bar { padding: 10px 12px; font-size: 13px; }
+  .summary-card { padding: 20px 16px; }
+  .summary-stats { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .sum-stat { padding: 10px 6px; }
+  .sum-stat strong { font-size: 18px; }
+
+  .modal-card { padding: 14px; border-radius: 16px; }
+  .catalog-grid { grid-template-columns: 1fr; }
 }
