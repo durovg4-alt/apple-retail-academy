@@ -8,7 +8,7 @@ import {
   SHOWCASE_ORDERS,
   GENIUS_ORDERS,
   SHIFTS
-} from './data/knowledge.js';
+} from './data/knowledge.js?v=4';
 
 const STORAGE_KEY = 'apple_store_shift_records_v2';
 
@@ -231,7 +231,7 @@ function startShift(shiftId) {
   state.combo = 0;
   state.maxCombo = 0;
   state.activeStation = null;
-  state.showcaseFilter = 'all';
+  state.showcaseFilter = shift.defaultFilter || 'all';
   state.slots = { iphone: null, showcase: null, genius: null };
   state.usedOrderIds = new Set();
   state.log = [];
@@ -280,7 +280,13 @@ function updateHud() {
 
 function getOrderPool(station) {
   if (station === 'iphone') return IPHONE_ORDERS;
-  if (station === 'showcase') return SHOWCASE_ORDERS;
+  if (station === 'showcase') {
+    const grp = state.shift && state.shift.showcaseGroup;
+    if (grp === 'airpods') return SHOWCASE_ORDERS.filter((o) => o.id.startsWith('sh-ap-'));
+    if (grp === 'watch') return SHOWCASE_ORDERS.filter((o) => o.id.startsWith('sh-aw-'));
+    if (grp === 'macipad') return SHOWCASE_ORDERS.filter((o) => !o.id.startsWith('sh-ap-') && !o.id.startsWith('sh-aw-'));
+    return SHOWCASE_ORDERS;
+  }
   if (station === 'genius') return GENIUS_ORDERS;
   return [];
 }
@@ -585,7 +591,7 @@ function renderShowcaseWorkbench(client) {
     </div>
 
     <div class="showcase-tabs">
-      ${['all', 'MacBook', 'iPad', 'AirPods']
+      ${['all', 'MacBook', 'iPad', 'AirPods', 'Watch']
         .map(
           (f) =>
             `<button class="filter-tab ${state.showcaseFilter === f ? 'active' : ''}" data-filter="${f}">${f === 'all' ? 'Все' : f}</button>`
@@ -968,6 +974,20 @@ function renderCheat(tab) {
           <tr><td><strong>AirPods 5 (базовые)</strong></td><td>🟡 Под заказ</td><td>Новейшие вкладыши с улучшенным открытым ANC (+50%) и переводом</td></tr>
           <tr><td><strong>AirPods Max (USB-C)</strong></td><td>🟡 Под заказ</td><td>Полноразмерные накладные, премиальное ANC, Digital Crown</td></tr>
           <tr><td><strong>AirPods Pro 2 / 3 / 2</strong></td><td>🔴 НЕ продаём</td><td>Прошлые поколения сняты с продаж — переводим на AirPods Pro 3 или AirPods 4!</td></tr>
+        </tbody>
+      </table>
+    `;
+  } else if (tab === 'watch') {
+    elCheatContent.innerHTML = `
+      <table class="cheat-table">
+        <thead><tr><th>Модель Apple Watch</th><th>Чип / мм</th><th>Главные отличия</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Watch SE 2024</strong></td><td>S8 · 40/44 мм</td><td>Самые доступные базовые часы (Миднайт, Старлайт, Серебро)</td></tr>
+          <tr><td><strong>Watch SE 3 (2025)</strong></td><td>S10 · 41/45 мм</td><td>Always-On дисплей, апноэ, 5G, сигнал SOS</td></tr>
+          <tr><td><strong>Watch Series 10</strong></td><td>S10 · 42/46 мм</td><td>ЭКГ, кислород в крови, апноэ, сон, пульс, <strong>заряд 18 ч</strong></td></tr>
+          <tr><td><strong>Watch Series 11</strong></td><td>S10 · 42/46 мм</td><td><strong>Сигнал о давлении</strong>, 5G, ярче дисплей, <strong>заряд 24 ч</strong></td></tr>
+          <tr><td><strong>Watch Ultra 2</strong></td><td>S9 · 49 мм</td><td>Титан (натуральный/чёрный), <strong>заряд 36 ч</strong>, оффлайн Siri</td></tr>
+          <tr><td><strong>Watch Ultra 3</strong></td><td>S10 · 49 мм</td><td><strong>Заряд до 42 ч</strong>, 5G + спутниковый SOS, 100 м вода (погружение 40 м)</td></tr>
         </tbody>
       </table>
     `;

@@ -149,7 +149,13 @@ export const SHOWCASE_DEVICES = [
   { id: 'ap-4-anc',    cat: 'AirPods', name: 'AirPods 4 ANC',   diag: 'Вкладыши',   chip: 'С шумодавом', icon: '🎧', tag: '🟢 В наличии · Перевод' },
   { id: 'ap-pro-3',    cat: 'AirPods', name: 'AirPods Pro 3',   diag: 'Амбушюры',   chip: 'H3 · Пульс', icon: '🎧', tag: '🟢 В наличии · Топ ANC' },
   { id: 'ap-5',        cat: 'AirPods', name: 'AirPods 5',       diag: 'Вкладыши',   chip: 'Нов. ANC',  icon: '📦', tag: '🟡 Под заказ' },
-  { id: 'ap-max',      cat: 'AirPods', name: 'AirPods Max',     diag: 'Накладные',  chip: 'USB-C',     icon: '🎧', tag: '🟡 Под заказ' }
+  { id: 'ap-max',      cat: 'AirPods', name: 'AirPods Max',     diag: 'Накладные',  chip: 'USB-C',     icon: '🎧', tag: '🟡 Под заказ' },
+  { id: 'aw-se-24',    cat: 'Watch',   name: 'Watch SE 2024',   diag: '40/44 мм',   chip: 'S8',        icon: '⌚', tag: 'Базовые · без AOD' },
+  { id: 'aw-se-3',     cat: 'Watch',   name: 'Watch SE 3 (25)', diag: '41/45 мм',   chip: 'S10',       icon: '⌚', tag: 'AOD · Апноэ · 5G' },
+  { id: 'aw-s10',      cat: 'Watch',   name: 'Watch Series 10', diag: '42/46 мм',   chip: 'S10',       icon: '⌚', tag: 'ЭКГ · 18 ч заряда' },
+  { id: 'aw-s11',      cat: 'Watch',   name: 'Watch Series 11', diag: '42/46 мм',   chip: 'S10',       icon: '⌚', tag: 'Давление · 24 ч · 5G' },
+  { id: 'aw-u2',       cat: 'Watch',   name: 'Watch Ultra 2',   diag: '49 мм',      chip: 'S9',        icon: '🧭', tag: 'Титан · 36 ч' },
+  { id: 'aw-u3',       cat: 'Watch',   name: 'Watch Ultra 3',   diag: '49 мм',      chip: 'S10',       icon: '🧭', tag: '42 ч · Спутник · 5G' }
 ];
 
 export const SHOWCASE_ORDERS = [
@@ -274,11 +280,73 @@ export const SHOWCASE_ORDERS = [
   {
     id: 'sh-ap-7',
     station: 'showcase',
+    group: 'airpods',
     shortBadge: '🎧 Полноразмерные Max',
     quote: 'Нужны большие полноразмерные накладные наушники Apple с USB-C для перелётов. Можно под заказ?',
     reward: 65000,
     correctId: 'ap-max',
     tip: 'AirPods Max (USB-C) мы продаём ПОД ЗАКАЗ — оформляем клиенту!'
+  },
+  // ===== APPLE WATCH ЗАКАЗЫ =====
+  {
+    id: 'sh-aw-1',
+    station: 'showcase',
+    group: 'watch',
+    shortBadge: '⌚ Самые доступные Watch',
+    quote: 'Хочу самые недорогие базовые Apple Watch 40/44 мм просто для уведомлений и шагов, Always-On дисплей не обязателен!',
+    reward: 24000,
+    correctId: 'aw-se-24',
+    tip: 'Apple Watch SE 2024 — самые доступные: чип S8, 40/44 мм, цвета Миднайт, Старлайт, Серебро.'
+  },
+  {
+    id: 'sh-aw-2',
+    station: 'showcase',
+    group: 'watch',
+    shortBadge: '⌚ SE с Always-On и апноэ',
+    quote: 'Хочу недорогую серию SE, но чтобы уже был Always-On дисплей, отслеживание апноэ, 5G и чип S10!',
+    reward: 29000,
+    correctId: 'aw-se-3',
+    tip: 'Apple Watch SE 3 (2025) — чип S10, размеры 41/45 мм, добавлены Always-On дисплей, апноэ и 5G!'
+  },
+  {
+    id: 'sh-aw-3',
+    station: 'showcase',
+    group: 'watch',
+    shortBadge: '⌚ Series с контролем давления',
+    quote: 'Мне важны классические часы 42/46 мм, чтобы держали заряд 24 часа и предупреждали о повышении/понижении давления!',
+    reward: 48000,
+    correctId: 'aw-s11',
+    tip: 'Apple Watch Series 11 (2025) — 42/46 мм, S10, сигнал о давлении, 5G, ярче экран и заряд 24 часа (против 18 ч у Series 10)!'
+  },
+  {
+    id: 'sh-aw-4',
+    station: 'showcase',
+    group: 'watch',
+    shortBadge: '⌚ Series 10 (ЭКГ, 18 ч)',
+    quote: 'Хочу классические Series 42/46 мм с ЭКГ, кислородом в крови и апноэ, но дешевле новой 11-й серии — 18 часов заряда мне хватит!',
+    reward: 39000,
+    correctId: 'aw-s10',
+    tip: 'Apple Watch Series 10 (2024) — S10, 42/46 мм, ЭКГ/кислород/апноэ, заряд 18 ч.'
+  },
+  {
+    id: 'sh-aw-5',
+    station: 'showcase',
+    group: 'watch',
+    shortBadge: '🧭 Ultra до 42 ч + спутник',
+    quote: 'Хожу в походы и ныряю: нужны самые живучие 49-мм титановые часы до 42 часов заряда, 5G и спутниковым SOS!',
+    reward: 89000,
+    correctId: 'aw-u3',
+    tip: 'Apple Watch Ultra 3 — S10, 49 мм, заряд до 42 ч, 5G и спутниковая связь SOS, водонепроницаемость до 100 м!'
+  },
+  {
+    id: 'sh-aw-6',
+    station: 'showcase',
+    group: 'watch',
+    shortBadge: '🧭 Ultra на S9 (36 ч)',
+    quote: 'Хочу титановые 49-мм Ultra в натуральном или чёрном цвете с зарядом 36 часов и оффлайн-Siri, но дешевле Ultra 3!',
+    reward: 74000,
+    correctId: 'aw-u2',
+    tip: 'Apple Watch Ultra 2 — чип S9, 49 мм, заряд 36 часов, оффлайн-Siri.'
   }
 ];
 
@@ -456,40 +524,66 @@ export const GENIUS_ORDERS = [
 export const SHIFTS = [
   {
     id: 'day1',
-    name: 'День 1: Стойка iPhone',
-    subtitle: 'Коробки со склада, регионы (LL/A, CH/A, J/A, ZD/A) и iPhone 14→18',
+    name: 'День 1: iPhone и коробки',
+    subtitle: 'Регионы (LL/A, CH/A, J/A, ZD/A, AE/A), SIM/eSIM и iPhone 14→18',
     icon: '📦',
     duration: 120,
     targetClients: 6,
-    spawnInterval: 7,
+    spawnInterval: 6,
     pool: ['iphone']
   },
   {
     id: 'day2',
-    name: 'День 2: Витрина Mac, iPad и AirPods',
-    subtitle: 'Актуальные MacBook, iPad и все AirPods (в наличии vs под заказ + замены старых)',
-    icon: '🎧',
-    duration: 145,
-    targetClients: 8,
+    name: 'День 2: MacBook и iPad',
+    subtitle: 'Актуальные MacBook (Neo / Air / Pro) и iPad (баз. / Air / Pro)',
+    icon: '💻',
+    duration: 120,
+    targetClients: 6,
     spawnInterval: 6,
-    pool: ['showcase']
+    pool: ['showcase'],
+    showcaseGroup: 'macipad',
+    defaultFilter: 'MacBook'
   },
   {
-    id: 'day3',
-    name: 'День 3: Полный зал + Genius Bar',
-    subtitle: 'iPhone + MacBook/iPad/AirPods + Trade-In (циклы, детали, SIM-лок) и активация',
+    id: 'day3-airpods',
+    name: 'День 3: AirPods (Наушники)',
+    subtitle: 'В наличии (4, 4 ANC, Pro 3), под заказ (5, Max) и замены Pro 2 / 3',
+    icon: '🎧',
+    duration: 120,
+    targetClients: 6,
+    spawnInterval: 5,
+    pool: ['showcase'],
+    showcaseGroup: 'airpods',
+    defaultFilter: 'AirPods'
+  },
+  {
+    id: 'day4-watch',
+    name: 'День 4: Apple Watch (Часы)',
+    subtitle: 'SE 2024 / SE 3, Series 10 / 11 и Ultra 2 / 3 — чипы, мм, батарея и фишки',
+    icon: '⌚',
+    duration: 120,
+    targetClients: 6,
+    spawnInterval: 5,
+    pool: ['showcase'],
+    showcaseGroup: 'watch',
+    defaultFilter: 'Watch'
+  },
+  {
+    id: 'day5-genius',
+    name: 'День 5: Genius Bar',
+    subtitle: 'Активация iPhone, перенос eSIM и Trade-In штампы (циклы, детали, SIM-лок)',
     icon: '🔧',
-    duration: 165,
-    targetClients: 8,
-    spawnInterval: 8,
-    pool: ['iphone', 'showcase', 'genius']
+    duration: 160,
+    targetClients: 5,
+    spawnInterval: 7,
+    pool: ['genius']
   },
   {
     id: 'rush',
-    name: 'Час пик (Экзамен)',
-    subtitle: 'Все зоны, без шпаргалки, быстрый поток клиентов и борьба за рейтинг 5.0!',
+    name: '🔥 Час пик (Всё вместе)',
+    subtitle: 'Все зоны: iPhone + Mac/iPad + AirPods + Watch + Genius Bar без шпаргалки!',
     icon: '🔥',
-    duration: 180,
+    duration: 190,
     targetClients: 10,
     spawnInterval: 6,
     noCheat: true,
